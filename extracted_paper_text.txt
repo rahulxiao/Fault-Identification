@@ -1,0 +1,189 @@
+Real-Time Fault Identification in Next-Generation Smart Grids Using Hybrid Deep Learning on Phasor Measurement Unit Representations
+
+Abstract: The increasing penetration of renewable energy and inverter-based distributed generation has introduced significant challenges for fault detection in modern smart grids. Traditional protection schemes often struggle to identify weak or evolving fault signatures, leading to delayed fault isolation and compromising system reliability. To address this gap, this study introduces a hybrid deep learning framework that integrates convolutional neural networks (CNNs) with long short-term memory (LSTM) networks for intelligent fault detection. The approach leverages phasor measurement unit (PMU) image data, where CNN layers extract spatial fault characteristics and LSTM layers capture temporal dynamics, enabling a more comprehensive representation of fault progression. Data preprocessing included normalization, class rebalancing, and synthetic noise augmentation to ensure robustness. Model performance was validated using stratified 5-fold cross-validation, achieving 99% classification accuracy while maintaining lower computational requirements compared to CNN-only and ensemble-based baselines. Comprehensive evaluation with ROC–AUC, PR–AUC, per-class accuracy, and confusion matrices further demonstrated reliability and interpretability. The findings highlight the potential of the proposed method to enhance fault detection mechanisms, contributing to improved grid stability, faster protection response, and greater resilience of future smart energy systems.
+
+Keywords: CNN–LSTM, PMU images, smart grid, fault detection, microgrid protection.
+
+Introduction
+
+Smart grid fault detection has been widely studied, yet several limitations continue to restrict practical deployment. Many approaches focus on current or voltage waveforms alone, which makes them less adaptable under dynamic operating conditions. Deep learning and hybrid methods have been applied, but most emphasize spatial or statistical features while overlooking the temporal nature of fault progression. Image-based solutions offer promise but often suffer from overfitting and are rarely evaluated on realistic or synthetic variations of grid data. Similarly, edge and hybrid frameworks address latency and resilience but provide little insight into the decision-making process . Taking together, these gaps point to the need for a framework that unifies spatial and temporal fault characteristics, demonstrates strong generalization, and provides interpretable outputs suitable for real-world smart grid applications.
+
+Smart grid (SG) infrastructures face vulnerabilities across physical, software, communication, and business layers. A systematic review classified thirty types of failures within the Smart Grid Reference Architecture Model (SGAM), analyzing their causes, impacts, detection techniques, and countermeasures . Smart protective relays have been enhanced through support vector machines to enable automated discrimination between normal and faulty states with improved coordination . A multimodal abnormality detection framework using visible light, infrared, and satellite imagery was also proposed to strengthen monitoring reliability . To improve real-time analysis, this paper applied Hilbert–Huang Transform with deep neural networks for microgrid fault detection, facilitating identification of fault type, phase, and location .
+
+Condition monitoring methods have advanced through thermal and signal-based approaches. Infrared thermography combined with deep learning has been employed for non-intrusive defect detection in high-voltage equipment . Neural network-based models using current and voltage measurements have been applied for fault detection and classification, where ANN and 1D-CNN architectures extract features directly from raw data . This study explored image-based detection by transforming PMU data into images and applying convolutional neural networks for classification . Additionally, wavelet-based deep neural network methods have been proposed for microgrids, where wavelet features support reliable detection of fault type and location .
+
+Advanced machine learning and hybrid intelligence frameworks have expanded the scope of grid fault management. Augmented K-NN approaches, combined with principal component analysis and linear discriminant analysis, have been introduced to improve classification robustness. This paper proposed a sustainable deep learning framework for high impedance fault detection at the grid edge, deploying embedded AI devices to ensure low-latency operation . For transmission infrastructure, a hybrid CNN–SVM framework has been developed to detect damaged power lines and assess severity using UAV imagery . Finally, a comprehensive survey emphasized the integration of deep learning, edge computing, and hybrid architectures to ensure robust and sustainable fault detection in next-generation smart grids . This work introduces a hybrid CNN–LSTM framework for fault detection and classification in smart grids using PMU image data, addressing key limitations in existing approaches. 
+
+Wavelet-based analysis is often sensitive to noise, machine learning methods degrade under imbalanced fault data and deep learning frameworks tend to remain computationally heavy for real-time use. In contrast, the proposed model combines convolutional layers to extract spatial fault patterns with LSTM layers that capture temporal dependencies, enabling a more comprehensive representation of fault behavior. Regularization and stratified K-Fold cross-validation were employed to ensure robust evaluation, while additional tests with synthetic PMU variations confirmed strong generalization to unseen conditions. Beyond achieving high accuracy, interpretability was emphasized through confusion matrices, per-class metrics, correlation heatmaps, and top-3 accuracy analysis, offering deeper insights into model predictions. 
+
+Compared with conventional CNN and ensemble-based approaches, the framework delivers superior accuracy with lower computational cost, learning robust spatial–temporal features directly from PMU image data without extensive manual feature engineering, and operating with millisecond-level inference on resource-constrained controllers. Ultimately, this ensures reliable, real-time fault detection under both grid-connected and islanded modes, bridging the gap between diagnostic accuracy and computational efficiency for practical deployment in modern microgrids.
+
+Fault Modeling and Data Framework
+
+A. Fault Characteristics and Challenges
+
+Smart grids integrate distributed generation, renewable energy, and inverter-based systems, operating in both grid-connected and islanded modes. While these features improve flexibility and resilience, they also complicate fault detection compared to traditional grids. Faults such as single line-to-ground, three-phase short circuits, and inverter-related disturbances often produce weak or distorted current signatures. High-impedance faults are particularly difficult to detect with conventional relays, leading to delayed isolation and possible cascading instability [10]. This highlights the importance of advanced techniques that ensure timely and reliable fault identification.
+
+B. Traditional and Data-Driven Approaches
+
+Conventional approaches such as wavelet decomposition and frequency-domain analysis have been widely explored for fault detection in distribution systems and microgrids. Although wavelets are effective at capturing transient features, they are sensitive to noise and depend heavily on parameter selection [1]. To improve adaptability, machine learning algorithms have been applied. For instance, augmented K-NN schemes combined with dimensionality reduction showed promise in fault classification but still relied on carefully engineered features and degraded under imbalanced data [3]. More recently, deep learning frameworks such as CNNs for spatial feature extraction and LSTMs for temporal pattern recognition—have been introduced, offering higher accuracy and robustness under diverse operating conditions [6]. However, most of these models remain computationally demanding and are not yet optimized for real-time embedded deployment.
+
+C. Dataset and Preprocessing Strategy
+
+The effectiveness of deep learning models is tied to the quality of the underlying dataset and the preprocessing pipeline. Prior research highlighted the role of data augmentation and noise injection in enhancing model robustness for transient fault detection [6]. In general, preprocessing involves normalization, balancing strategies, and synthetic augmentation to improve generalization across diverse fault conditions.In this work, PMU-based fault images were generated and augmented with synthetic noisy data to enhance robustness. 
+
+Features were normalized and balancing strategies were applied to handle class distribution issues. Data were split into training, validation, and testing subsets to ensure fair evaluation. As shown in Fig. 1, the system architecture illustrates power flow from the grid through the converter to the load, while information signals are directed to the fault monitoring control unit. The control unit processes these signals to detect faults and provide corrective actions, ensuring reliable and stable operation of the smart grid.
+
+Fig. 1. Smart grid fault monitoring workflow.
+
+D. Embedded Deep Learning for Real-Time Detection
+
+Smart grid protection requires decisions to be made within milliseconds, making real-time deployment essential. Cloud-based solutions introduce communication delays and bandwidth overhead, which limit their practicality. By contrast, lightweight deep learning models deployed at the edge provide immediate inference and improve resilience. For example, recent work on hybrid CNN–SVM architectures demonstrated that compressed deep models can achieve high detection accuracy while remaining computationally feasible for embedded devices [12]. This supports the practicality of edge-based deep learning for real-time microgrid fault detection.
+
+E. System Architecture and Fault Modeling
+
+A typical smart grid fault detection framework includes PMU-based data acquisition, preprocessing, and classification through intelligent algorithms. Fault categories considered generally include line-to-ground, three-phase, and inverter-induced disturbances. In our framework, PMU data are transformed into image representations. Convolutional layers extract spatial features, while recurrent LSTM layers capture sequential patterns, allowing both transient and temporal dynamics to be effectively modeled. As shown in Fig. 2, the framework begins with PMU time-series data structured as raw input matrices. These are transformed into 1D representations and passed through convolutional layers with ReLU activation, followed by max pooling to reduce dimensionality while preserving key features. The extracted spatial representations are then processed by stacked LSTM layers to capture temporal dependencies across events. Dropout layers are applied to prevent overfitting, while dense layers perform nonlinear mapping. Finally, the Softmax output layer classifies the operating state as either normal or one of several fault categories. This hybrid CNN–LSTM design enables joint learning of spatial and temporal features, ensuring reliable real-time fault detection in microgrids.
+
+Methodology
+
+The proposed framework for fault detection in smart grids is built around high-resolution phasor measurement unit (PMU) data and a hybrid deep learning architecture designed to capture both spatial and temporal fault characteristics. The methodology converts multivariate time-series PMU signals into image representations, enabling the convolutional layers of the network to extract spatial patterns, while LSTM layers model the temporal evolution of faults. To ensure robustness across varying operating conditions and fault types, the workflow integrates normalization, synthetic data augmentation, class balancing, and regularization. The overall pipeline consists of data acquisition and preprocessing, convolutional feature extraction, temporal modeling via LSTM, network training with stratified K-Fold cross-validation, and performance evaluation on both real and synthetic test datasets.
+
+Fig. 2. CNN–LSTM framework for PMU-based smart grid fault detection.
+
+A. Data Acquisition and Preprocessing
+
+High-resolution PMU measurements form the foundation of the system, capturing three-phase voltages and currents under normal and faulty conditions. These signals are organized as multivariate time-series data and converted into image representations of size  to exploit the CNN’s capability of extracting spatial features. The dataset contains approximately 1200 images distributed across six fault categories and normal operating conditions, providing sufficient variability for model training. Each image encodes temporal and spectral characteristics of the PMU signals, preserving the dynamics of fault progression. To maintain consistency across varying magnitudes and operating conditions, each feature dimension is normalized in eq (1), where x is the raw feature, μ is the mean, and σ is the standard deviation.
+
+                                                                                   (1)
+
+Normalization ensures that no single feature dominates learning, providing a uniform scale for all inputs. To improve generalization and robustness to unseen fault scenarios, synthetic augmentation is applied. This includes amplitude scaling, temporal shifts, and additive Gaussian noise in eq (2), where α is sampled from a uniform distribution U(0.98, 1.02), s is an integer temporal shift in the range [−3, 3], and ε is Gaussian noise sampled from N(0, 0.01). These augmentations simulate sensor variability and variations in fault progression, effectively enlarging the training dataset and exposing the model to diverse operating conditions. Additionally, class balancing is incorporated during training to mitigate the effect of imbalanced fault types. The processed dataset is partitioned into training, validation, and testing subsets using stratified sampling, ensuring unbiased evaluation.
+
+  	                                                    	(2)
+
+B. CNN–LSTM Fault Detection Framework
+
+The proposed detection framework integrates Convolutional Neural Networks (CNNs) for spatial feature extraction with Long Short-Term Memory (LSTM) networks for temporal modeling. This hybrid architecture enables the model to capture both localized spatial patterns in PMU images and sequential dependencies in fault evolution, addressing the limitations of models that consider only static or temporal features.
+
+1) Convolutional Feature Extraction
+
+For each PMU image , the convolutional layer extract’s spatial fault features through the operation using eq (2), where is the feature map,  represents the convolutional kernel weights, ​ is the bias term, and  denotes the nonlinear ReLU activation function. To reduce computational complexity and retain key representations, max pooling is applied, as shown in eq (3). The pooling layer ensures translation invariance, while preserving critical features required for classification.
+
+                                                (2)
+
+                                                                         (3)
+
+2) Temporal Feature Modeling with LSTM
+
+The spatial features extracted by the CNN are flattened and fed into LSTM layers, which capture sequential dependencies in fault progression. The internal gating mechanisms of the LSTM are defined using eq (4) to eq (8), where,,  and denote the forget, input, and output gates respectively, represents the cell state, and ​ is the hidden state at time step . This gating mechanism enables the model to preserve long-term dependencies while discarding irrelevant information, which is essential for accurately modeling fault evolution in time.
+
+                                                                    (4)
+
+                                                                     (5)
+
+                                                                 (6)
+
+                                                                          (7)
+
+                                                       (8)
+
+    3) Dense Layers and Softmax Classification
+
+The LSTM output is passed through dense layers with ReLU activation and L2 regularization to prevent overfitting. Batch normalization and dropout are applied to further enhance generalization. The final classification is performed using a Softmax layer, producing a probability distribution over the fault classes, as expressed in eq (9). Here, ​ is the logit corresponding to class .
+
+                                                                         (9)
+
+C. Regularized CNN-LSTM Model with Synthetic Augmentation
+
+      To mitigate overfitting and enhance generalization, dropout layers are applied after the convolutional, LSTM, and dense layers, with dropout rates ranging from 0.4 to 0.5. In addition, L2 regularization is incorporated in the dense layers to penalize large weight magnitudes, which helps stabilize training and prevent excessive reliance on any single feature. In eq (10), λ =  and  denotes the weights of the dense layer. The network is further trained with synthetic augmentation as defined in eq (2), which introduces controlled amplitude scaling, temporal shifts, and Gaussian noise to simulate variations in sensor readings and fault evolution. This augmentation strategy effectively enlarges the training set and exposes the model to a broader spectrum of operating conditions. Moreover, class weights are computed for each training fold to compensate for imbalances among fault categories, ensuring that minority fault types are adequately represented during optimization. Together, these regularization and augmentation strategies improve the model’s robustness and predictive reliability across diverse fault scenarios.
+
+ 	                                                                      (10)
+
+D. Training Procedure and Cross-Validation
+
+The model is trained using the Adam optimizer, which adapts learning rates for each parameter based on first and second moment estimates, facilitating faster convergence. Sparse categorical cross-entropy is used as the loss function for multi-class fault detection. In eq (11), 𝑦c denotes the true label indicator for class c, while represents the predicted probability. To evaluate model generalization, stratified K-Fold cross-validation with K=5 is employed, ensuring that each fold preserves the original class distribution and thereby reducing bias in performance assessment. During training, ReduceLROnPlateau and EarlyStopping callbacks are utilized to adaptively adjust the learning rate and halt training when validation performance stagnates. The best-performing model weights are subsequently restored, mitigating overfitting and enhancing the reliability of the evaluation process.
+
+ 		                                                       (11)
+
+E. Model Evaluation and Validation
+
+The proposed CNN–LSTM framework is evaluated on both the validation set from stratified K-Fold cross-validation and an independently generated synthetic test dataset. Evaluation metrics include per-class accuracy, macro-averaged precision, recall, F1-score, and normalized confusion matrices, providing a detailed view of the model’s prediction behavior and class-specific performance. Aggregating K-Fold results allows reporting of mean and standard deviation of accuracy, offering a robust estimate of generalization capability. The synthetic test dataset, generated through controlled amplitude scaling, temporal shifts, and additive Gaussian noise, simulates unseen operational variations, enabling assessment of the model’s robustness to novel fault scenarios. By combining CNN-based spatial feature extraction, LSTM-based temporal modeling, dropout, and L2 regularization, the framework achieves high-fidelity fault detection, demonstrating reliable classification performance and resilience against overfitting under diverse smart grid conditions.
+
+Fig. 3. Mean K-Fold ROC and Precision–Recall Curves.
+
+Result Analysis and Discussion
+
+The performance of the proposed CNN–LSTM model was systematically evaluated on the smart grid PMU fault dataset using stratified 5-fold cross-validation. This approach ensured that all fault categories were proportionally represented in both training and validation folds, thereby minimizing sampling bias. Multiple evaluation indices were employed, including mean accuracy, per-class accuracy, F1-score, ROC-AUC, PR-AUC, and confusion matrix analysis, to capture both overall and class-specific performance. Such a multi-metric evaluation is essential in the smart grid domain, where overlooking a critical fault can be far more costly than an isolated misclassification. The subsequent figures present correlation analyses, classification metrics, and interpretability visualizations, each highlighting a distinct aspect of the model’s effectiveness. Fig. 3 illustrates the mean ROC and Precision–Recall (PR) curves obtained across 5-fold cross-validation. The proposed CNN–LSTM achieved a ROC-AUC of 0.991, with the ROC curve closely approaching the upper-left boundary, signifying excellent sensitivity and specificity. Similarly, the PR curve achieved an AUC of 0.991, maintaining precision above 0.90 across most recall values. These results confirm that the model not only separates faults from normal conditions with high accuracy but also remains robust under class imbalance. Fig. 4 shows the validation accuracy across five folds of cross-validation during model training. Each line represents the validation accuracy for a given fold over the epochs.
+
+Fig. 4. Validation accuracy across folds.
+
+As observed, all folds converge to high accuracy values, with Fold 1 achieving the highest peak at approximately epoch 3. The validation accuracy improves steadily in the early epochs, with some fluctuations observed in the later stages for certain folds. The results indicate stable and consistent performance across all five folds, confirming the robustness and generalizability of the model. Fig. 5 reports the per-class accuracy values average across folds. The classifier achieved 100% accuracy for DB_FLT, 98.6% for DB_GNL, and 90.5% for DB_SMS. While the first two classes demonstrate near-perfect detection, DB_SMS shows relatively lower accuracy, reflecting the higher complexity and overlap in its patterns. Nonetheless, all   classes maintain strong performance, confirming the model’s general reliability in fault identification.
+
+Fig. 6 presents the correlation heatmap of extracted features. Certain feature pairs, such as F13355–F12635 and F8458–F8967, display strong positive correlations, while the majority exhibit weak correlations. This indicates that the dataset provides both redundant and complementary attributes, which the CNN–LSTM can exploit to improve learning. Such diversity across features supports the robustness of classification by capturing both shared and unique information from PMU signals. Fig. 7 shows the normalized confusion matrix of the classification outcomes. The DB_FLT class was perfectly identified, whereas DB_GNL showed minor confusion with DB_SMS. DB_SMS recorded the highest number of misclassifications, though most of its samples were still correctly classified. These findings are consistent with the per-class accuracy trends and confirm that DB_SMS remains the most challenging class for the model.
+
+Fig. 5. Per-Class Accuracy Across Folds.
+
+Fig. 6. Correlation heatmap analysis of feature variables.
+
+Fig. 7. Confusion Matrix for Fault Classification.
+
+Fig. 8. Sample Classification Results with Prediction Probabilities.
+
+Fig. 8 presents a series of representative classification outcomes generated by the proposed CNN–LSTM model using PMU-based image representations. Each subfigure displays the actual class, predicted class, and the associated probability score, providing an intuitive visualization of the model’s confidence level across both correct and incorrect predictions. The majority of samples show high confidence, between 85% and 98%, demonstrating strong discriminatory capability for the dominant patterns associated with the DB_GNL and DB_FLT classes. Even in the few ambiguous cases (e.g., probability ≈ 40%), the model still identifies key spatial–temporal distortions, although the reduced confidence reflects overlapping feature characteristics between specific fault types.
+
+The activation maps reveal that the model effectively captures distinctive spatial gradients, fault signatures, and localization patterns that characterize different operating states. Correct predictions are highlighted with green borders, showing consistent feature alignment between learned representations and true labels. Conversely, the incorrect sample (red border) illustrates how subtle structural similarities between classes (e.g., DB_GNL vs. DB_SMS) may cause confusion in borderline cases. Overall, the visualization serves two purposes: (i) Performance transparency, by illustrating confidence-based decision reliability, and (ii) Model interpretability, by demonstrating how the CNN–LSTM architecture learns meaningful spatial–temporal features rather than relying on shallow or noise-driven cues. These insights strengthen confidence in the robustness of the classifier and validate its effectiveness for real-time smart grid fault identification.
+
+Table I summarizes the performance of various fault detection models in smart grids. While CNN-based approaches such as VGG16 [7] and infrared DL [5] achieved 98.7% and 96% accuracy respectively, and Edge AI [10] and hybrid CNN + SVM [11] reached 98% and 95.6%, the proposed IntelliGrid Hybrid CNN–LSTM framework attains 99% accuracy. This highlights the effectiveness of integrating both spatial and temporal feature extraction from PMU images for precise and reliable fault detection.
+
+Comparison of fault detection models in smart grids
+
+Limitations and Future Work
+
+The proposed CNN–LSTM framework achieved 99% accuracy with strong robustness on PMU image data, yet several constraints remain. The evaluation relied mainly on simulation-based datasets, which may not fully represent the noise and variability present in real-world PMU signals. Certain fault classes, such as DB_SMS, showed relatively lower accuracy due to class imbalance despite augmentation. In addition, the framework’s lightweight design has not been fully benchmarked on embedded or FPGA platforms to confirm real-time feasibility. Future research will focus on validating performance with large-scale field PMU data, developing advanced imbalance-handling strategies, and optimizing deployment of resource-constrained hardware. Efforts will also extend to integrating explainable AI for improved transparency and expanding the framework to wide-area monitoring applications in smart grids.
+
+Conclusion
+
+This paper presented a hybrid CNN–LSTM framework for intelligent fault detection in smart grids using PMU image data, integrated with a centralized secondary control strategy for stability. The model achieved 99% accuracy with strong per-class reliability, confirmed through ROC–AUC, PR–AUC, and confusion matrix analyses. Compared with CNN-only and ensemble baselines, the proposed framework demonstrated superior accuracy with reduced computational complexity, making it suitable for real-time deployment on embedded platforms. Simulation results further validated the secondary control strategy, showing effective regulation of voltage and frequency under multiple fault scenarios. Overall, the proposed approach contributes a lightweight, accurate, and interpretable solution for smart grid protection, with future work directed toward testing on real-world PMU data and extending the framework to larger cyber-physical power networks.
+
+Availability of data and materials: The datasets and materials used and/or analyzed during the current study are available from the corresponding author, Abu Shufian (shufian.eee@gmail.com), upon reasonable request.
+
+Declaration of competing interest: The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+Acknowledgment: The authors also acknowledge the use of OpenAI ChatGPT for language editing and grammatical improvement of this manuscript, as English is not their native language. All technical content, analysis, results, and conclusions presented in this work were developed solely by the authors.
+
+This research was funded by a collaborative research grant from the American International University-Bangladesh, Dhaka, Bangladesh and Multimedia University, Cyberjaya, Malaysia. The authors gratefully acknowledge the Research Management Center (RMC) of Multimedia University for supporting the article processing charges (APC). The authors also extend their appreciation to Multimedia University (MMU) for its academic and research support. The authors would like to thank the Research Centre for Green Energy, Electro-Anatomy, and Digital Intelligence (ReGED) for providing the resources and support necessary to carry out this research. The interdisciplinary environment and collaborative initiatives at ReGED have been instrumental in driving the progress of this study.
+
+Funding: Not Applicable.
+
+Ethical Approval: Not Applicable.
+
+References
+
+[1]	A. Shufian and N. Mohammad, “Modeling and analysis of cost-effective energy management for integrated microgrids,” Clean Eng Technol, vol. 8, 2022, doi: 10.1016/j.clet.2022.100508.
+
+[2]	Z. Krivohlava, S. Chren, and B. Rossi, “Failure and fault classification for smart grids,” Dec. 01, 2022, Springer Nature. doi: 10.1186/s42162-022-00218-3.
+
+[3]	S. Kabir, N. Hannan, A. Shufian, and M. S. Rahman Zishan, “Proactive detection of cyber-physical grid attacks: A pre-attack phase identification and analysis using anomaly-based machine learning models,” Array, vol. 27, p. 100441, 2025, doi: https://doi.org/10.1016/j.array.2025.100441.
+
+[4]	F. Zhou et al., “A Comprehensive Survey for Deep-Learning-Based Abnormality Detection in Smart Grids with Multimodal Image Data,” Applied Sciences (Switzerland), vol. 12, no. 11, Jun. 2022, doi: 10.3390/app12115336.
+
+[5]	A. R. Aqamohammadi, T. Niknam, S. Shojaeiyan, P. Siano, and M. Dehghani, “Deep Neural Network with Hilbert–Huang Transform for Smart Fault Detection in Microgrid,” Electronics (Switzerland), vol. 12, no. 3, Feb. 2023, doi: 10.3390/electronics12030499.
+
+[6]	I. Ullah, R. U. Khan, F. Yang, and L. Wuttisittikulkij, “Deep learning image-based defect detection in high voltage electrical equipment,” Energies (Basel), vol. 13, no. 2, 2020, doi: 10.3390/en13020392.
+
+[7]	A. S. Alhanaf, H. H. Balik, and M. Farsadi, “Intelligent Fault Detection and Classification Schemes for Smart Grids Based on Deep Neural Networks,” Energies (Basel), vol. 16, no. 22, Nov. 2023, doi: 10.3390/en16227680.
+
+[8]	S. Ness, “Enhancing Smart Grid Reliability: Fault Detection in Phasor Measurement Unit Images With Deep Learning,” IEEE Access, vol. 13, pp. 69257–69268, 2025, doi: 10.1109/ACCESS.2025.3561587.
+
+[9]	F. Lucas, P. Costa, R. Batalha, D. Leite, and I. Škrjanc, “Fault detection in smart grids with time-varying distributed generation using wavelet energy and evolving neural networks,” Evolving Systems, vol. 11, no. 2, pp. 165–180, Jun. 2020, doi: 10.1007/s12530-020-09328-3.
+
+[10]	J. Hosseinzadeh, F. Masoodzadeh, and E. Roshandel, “Fault detection and classification in smart grids using augmented K-NN algorithm,” SN Appl Sci, vol. 1, no. 12, Dec. 2019, doi: 10.1007/s42452-019-1672-0.
+
+[11]	T. Sirojan, S. Lu, B. T. Phung, D. Zhang, and E. Ambikairajah, “Sustainable Deep Learning at Grid Edge for Real-Time High Impedance Fault Detection,” IEEE Transactions on Sustainable Computing, vol. 7, no. 2, pp. 346–357, 2022, doi: 10.1109/TSUSC.2018.2879960.
+
+[12]	Y. Tian et al., “A hybrid deep learning and ensemble learning mechanism for damaged power line detection in smart grids,” Soft comput, vol. 26, no. 20, pp. 10553–10561, Oct. 2022, doi: 10.1007/s00500-021-06482-x.
+
+[13]	C. S. Tu, C. M. Hong, and K. H. Lu, “Design of Novel Intelligent Controller for Doubly-Fed Induction Generator-Driven Wind Turbine to Improve Transient Control Performance,” Electric Power Components and Systems, vol. 48, no. 1–2, pp. 174–185, 2020, doi: 10.1080/15325008.2020.1732503.
+
+[14]	B. Desalegn, D. Gebeyehu, and B. Tamirat, “Wind energy conversion technologies and engineering approaches to enhancing wind power generation: A review,” Heliyon, vol. 8, no. 11, p. e11263, 2022, doi: 10.1016/j.heliyon.2022.e11263.
+
+[15]	G. Li and L. Hang, “Control of Doubly‐fed Induction Generators for Wind Turbines,” Modeling and Modern Control of Wind Power, pp. 37–62, 2018, doi: 10.1002/9781119236382.ch3.

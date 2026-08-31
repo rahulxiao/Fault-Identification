@@ -1,0 +1,7 @@
+Baseline Model,Proposed vs Baseline Delta Acc (%),Paired t-statistic,p-value (t-test),p-value (Wilcoxon),Statistically Significant (p < 0.05)
+Pure 2D-CNN Baseline,+0.00%,0.0079,9.9411e-01,1.0000e+00,NO
+Pure Bi-LSTM Baseline,+-1.23%,-0.5345,6.2131e-01,1.0000e+00,NO
+PMU Transformer Baseline,+-1.23%,-1.8303,1.4118e-01,2.5000e-01,NO
+Support Vector Machine (RBF),+1.23%,0.4125,7.0113e-01,2.5000e-01,NO
+Random Forest Classifier,+1.23%,1.5039,2.0705e-01,1.2500e-01,NO
+Gradient Boosting Classifier,+2.47%,3.9537,1.6766e-02,6.2500e-02,YES

@@ -1,0 +1,7 @@
+Ablation Configuration,Overall Accuracy (%),Macro F1-Score (%),DB_SMS (Minority) Recall (%),Mean Accuracy,Mean F1,Mean SMS Recall
+Full Proposed Framework,97.77 +/- 1.60,91.66 +/- 8.19,81.00 +/- 28.47,97.77469135802468,91.65807970566547,81.0
+w/o LSTM Module (CNN Spatial Only),97.77 +/- 1.61,90.27 +/- 7.53,66.00 +/- 25.44,97.77160493827161,90.27225804369517,66.0
+w/o CNN Module (Bi-LSTM Temporal Only),98.02 +/- 1.45,92.23 +/- 7.32,81.00 +/- 28.47,98.02160493827161,92.22679376492935,81.0
+w/o Synthetic Augmentation,98.02 +/- 1.45,90.71 +/- 7.96,70.00 +/- 28.57,98.02469135802468,90.70864776822049,70.0
+w/o Class Balancing & Class Weights,98.52 +/- 1.41,93.55 +/- 7.82,76.00 +/- 26.91,98.51851851851852,93.55087569563561,76.0
+"w/o Regularization (Dropout=0, Decay=0)",98.27 +/- 1.23,92.71 +/- 7.78,80.00 +/- 28.57,98.2685185185185,92.70716767951379,80.0
